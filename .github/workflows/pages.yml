@@ -37,6 +37,9 @@ jobs:
       - name: Check membership routes
         run: python3 scripts/test_membership_pages.py
 
+      - name: Check analytics coverage and private routes
+        run: python3 scripts/test_analytics.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 

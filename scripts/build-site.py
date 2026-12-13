@@ -9,6 +9,7 @@ import hashlib
 import re
 import shutil
 import subprocess
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +74,28 @@ def render_nav(partial: str, route: str) -> str:
 CONFIG_SRC = re.compile(r'(src=["\']/js/membership-config\.js)(["\'])')
 
 
+UNLISTED_FUNNEL = {'/join/', '/join/apply/'}
+NON_PUBLIC = ('/internal/', '/dashboard/', '/links/', '/sketches/', '/ghostr/', '/peddler/',
+              '/poll/', '/trip/', '/join/', '/onion/', '/print-page/', '/thankyou/', '/skill/')
+GA = '''<script async src="https://www.googletagmanager.com/gtag/js?id=G-5L8YH7QGBD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5L8YH7QGBD', {
+    page_location: location.origin + location.pathname,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
+    allow_google_signals: false, allow_ad_personalization_signals: false
+  });
+</script>'''
+
+
+def public_page(route: str, html: str) -> bool:
+    if route.startswith(NON_PUBLIC) or re.fullmatch(r'/google[0-9a-f]+\.html', route):
+        return False
+    return not re.search(r'<meta\b[^>]*(?:noindex|http-equiv=["\']refresh)', html, re.I)
+
+
 def compile_html(text: str, rel: str, nav: str, footer: str, config_version: str = "") -> tuple[str, int, int]:
     if rel in ("apply/index.html", "join/index.html"):
         text = text.replace("<!-- membership:landing -->", render_landing(rel == "join/index.html"))
@@ -83,6 +106,9 @@ def compile_html(text: str, rel: str, nav: str, footer: str, config_version: str
         # stale copy after a price/tier change.
         text = CONFIG_SRC.sub(rf"\g<1>?v={config_version}\g<2>", text)
     route = route_for(rel)
+    if public_page(route, text) or route in UNLISTED_FUNNEL:
+        if 'googletagmanager.com/gtag/js' not in text:
+            text = re.sub(r'</head>', GA + '\n</head>', text, count=1, flags=re.I)
     compiled, nav_count = NAV_PLACEHOLDER.subn(render_nav(nav, route), text)
     compiled, footer_count = FOOTER_PLACEHOLDER.subn(footer.rstrip(), compiled)
     if nav_count > 1 or footer_count > 1:
@@ -98,6 +124,7 @@ def build(output: Path) -> tuple[int, int, int]:
     candidate.mkdir(parents=True)
 
     copied = nav_pages = footer_pages = 0
+    public_routes = []
     config = client_config()
     config_version = hashlib.sha256(config.encode()).hexdigest()[:10]
     for rel in tracked_files():
@@ -110,6 +137,9 @@ def build(output: Path) -> tuple[int, int, int]:
         destination.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix.lower() == ".html":
             text, nav_count, footer_count = compile_html(source.read_text(), rel, nav, footer, config_version)
+            route = route_for(rel)
+            if route.endswith('/') and public_page(route, text):
+                public_routes.append(route)
             destination.write_text(text)
             nav_pages += nav_count
             footer_pages += footer_count
@@ -117,6 +147,12 @@ def build(output: Path) -> tuple[int, int, int]:
             shutil.copy2(source, destination)
         copied += 1
 
+    # Preserve curated dates and priorities; add new public directory routes at build time.
+    sitemap = candidate / 'sitemap.xml'
+    xml = sitemap.read_text()
+    additions = ''.join(f'  <url><loc>https://freedomlab.nyc{escape(route)}</loc></url>\n'
+                        for route in sorted(public_routes) if f'freedomlab.nyc{escape(route)}</loc>' not in xml)
+    sitemap.write_text(xml.replace('</urlset>', additions + '</urlset>'))
     (candidate / "js/membership-config.js").write_text(config)
     copied += 1
     shutil.rmtree(output, ignore_errors=True)

@@ -61,6 +61,11 @@
     return cents ? `$${cents / 100} for ${btcBlock.value} months of ${selected === 'pixel' ? 'Pixel' : selected.charAt(0).toUpperCase() + selected.slice(1)}` : '';
   }
 
+  function track(name) {
+    // A blocked or broken tracker must never interrupt checkout.
+    try { window.gtag?.('event', name, { membership_tier: selected }); } catch {}
+  }
+
   function select(button, focus) {
     selected = button.dataset.depositTier;
     try { sessionStorage.setItem(selectionKey, selected); } catch { /* Selection still works in memory. */ }
@@ -85,6 +90,7 @@
       notice.textContent = '';
       (btc ? btcHeading : heading).focus();
       (btc ? btcPanel : heading).scrollIntoView({ block: 'start' });
+      track('deposit_tier_click');
     }
   }
 
@@ -120,6 +126,7 @@
     pending = true;
     sync();
     status.textContent = 'Opening checkout…';
+    track('deposit_checkout_click');
     try {
       const slot = 'membership-deposit-attempt:' + selected;
       const attempt = sessionStorage.getItem(slot) || crypto.randomUUID();
@@ -131,12 +138,14 @@
       if (!response.ok) throw new Error();
       const url = new URL((await response.json()).url);
       if (url.origin !== 'https://checkout.stripe.com' || url.username || url.password) throw new Error();
+      track('begin_checkout');
       location.assign(url.href);
     } catch {
       pending = false;
       sync();
       status.textContent = 'Checkout could not open. Try again or email info@freedomlab.nyc.';
       status.focus();
+      track('deposit_checkout_error');
     }
   });
   if (btcEnabled) {

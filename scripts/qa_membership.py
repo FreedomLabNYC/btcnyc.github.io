@@ -39,7 +39,8 @@ def smoke():
                 if url == CHECKOUT: return r.fulfill(body='Checkout fixture')
                 if url.startswith(API + '/') and r.request.method == 'POST':
                     requests.append((url, r.request.post_data_json))
-                    if url == API + '/applications': return r.fulfill(json={'ok': True})
+                    if url == API + '/applications':
+                        return r.fulfill(status=202, json={'submission_id': requests[-1][1]['submission_id']})
                     if url == API + '/api/membership/deposit/checkout':
                         keys.append(r.request.headers.get('idempotency-key'))
                         # First attempt: reject an untrusted redirect and permit retry.
@@ -49,16 +50,21 @@ def smoke():
             page.route('**/*', route)
             page.goto(base + '/apply/')
             expect(page.locator('.stage-tier')).to_have_count(3)
+            expect(page.locator('.tier-cta')).to_have_count(4)
+            assert page.evaluate("typeof gtag === 'function'")
             page.get_by_role('link', name='Apply for Torch').click()
             expect(page.locator('h1')).to_have_text('Membership Application')
             expect(page.locator('#membership-tier')).to_have_value('torchbearer')
             page.get_by_role('button', name='Submit application').click()
             expect(page.locator('.apply-status')).to_contain_text('required fields')
+            assert not page.evaluate("dataLayer.some(e => e[1] === 'join_waitlist_submit')")
             for key, value in dict(first_name='QA', last_name='Fixture', email='qa@example.invalid', freedom_tech_interests='Self-hosting').items():
                 page.locator(f'[name="{key}"]').fill(value)
             for i in range(3): page.locator('[data-interest-rank]').nth(i).select_option(str(i+1))
             page.get_by_role('button', name='Submit application').click()
             expect(page.locator('.apply-success')).to_be_visible()
+            assert page.evaluate("dataLayer.filter(e => e[1] === 'join_waitlist_submit').length") == 1
+            assert 'qa@example.invalid' not in page.evaluate('JSON.stringify(dataLayer)')
             assert requests[0][0] == API + '/applications'
             assert requests[0][1]['membership_tier'] == 'torchbearer' and requests[0][1]['monthly_budget'] == 250
             page.goto(base + '/join/apply/?tier=sparkmaker&source=join#waitlist-form')
@@ -77,7 +83,7 @@ def smoke():
             button = page.get_by_role('button', name='Continue to Stripe')
             for width in (1280, 390):
                 page.set_viewport_size({'width':width, 'height':844})
-                for slug, tier, price in [('sparkmaker','Spark',100), ('torchbearer','Torch',250), ('flamekeeper','Fire',400)]:
+                for slug, tier, price in [('pixel','Pixel',25), ('sparkmaker','Spark',100), ('torchbearer','Torch',250), ('flamekeeper','Fire',400)]:
                     choice = page.locator(f'[data-deposit-tier="{slug}"]')
                     expect(choice).to_be_enabled()
                     choice.focus(); choice.press('Enter') if width == 1280 else choice.tap()
@@ -91,6 +97,8 @@ def smoke():
                 if os.environ.get('MEMBERSHIP_QA_PNG'):
                     page.screenshot(path=os.environ['MEMBERSHIP_QA_PNG'].replace('.png', f'-{width}.png'))
             button.press('Enter'); expect(page.locator('#deposit-status')).to_contain_text('Checkout could not open')
+            assert page.evaluate("dataLayer.some(e => e[1] === 'deposit_checkout_error')")
+            assert not page.evaluate("dataLayer.some(e => ['begin_checkout','purchase'].includes(e[1]))")
             button.focus(); button.press('Enter'); page.wait_for_url(CHECKOUT)
             assert requests[1:] == [(API + '/api/membership/deposit/checkout', {'tier':'flamekeeper', 'consent':True})] * 2
             confirmation = base + '/join/confirmation/'
@@ -120,7 +128,7 @@ def smoke():
             nojs.route('**/*', route)
             nojs.goto(base + '/join/'); expect(nojs.locator('#membership-options noscript p')).to_be_visible()
             nojs.goto(base + '/apply/'); expect(nojs.locator('#navMenu a[href="/apply/"]')).to_be_visible()
-            expect(nojs.locator('.tier-cta')).to_have_count(3)
+            expect(nojs.locator('.tier-cta')).to_have_count(4)
             assert not errors, errors
             browser.close()
         http.shutdown()

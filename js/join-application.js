@@ -125,6 +125,7 @@
   }));
   form.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => showStep(Math.max(1, current - 1))));
 
+  form.addEventListener('input', () => window.gtag?.('event', 'application_start'), { once: true });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!validateStep(current)) return;
@@ -182,22 +183,20 @@
         body: JSON.stringify(payload)
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || `Application failed (${response.status})`);
+      if (response.status !== 202 || result.submission_id !== payload.submission_id) {
+        throw new Error('Application not acknowledged');
+      }
       form.hidden = true;
       success.hidden = false;
-      if (typeof gtag === 'function') {
-        gtag('event', 'join_waitlist_submit', {
-          event_category: 'conversion',
-          event_label: 'Membership Application',
-          form_type: 'Membership Application',
-          page_path: `/${applicationSource}/apply/`
-        });
-      }
     } catch (error) {
       setStatus('Submission failed. Please try again.');
       submit.disabled = false;
       submit.textContent = 'Submit application';
+      window.gtag?.('event', 'application_error');
+      return;
     }
+    // Retain the GA4 key event only after durable intake acknowledgement.
+    window.gtag?.('event', 'join_waitlist_submit', { membership_tier: selectedTier });
   });
 
   if (steps.length) showStep(1);

@@ -2,6 +2,11 @@
 
 Running reference for Wren. Keep entries concise; include what changed, why, and verification.
 
+## 2026-12-12 — Membership funnel coverage
+- Build fills missing GA4 tags and adds new public directory pages to the deployed sitemap. Join and the application form are measured but remain noindex; confirmation is not a conversion.
+- Separate tier clicks, form starts, acknowledged applications, checkout attempts, valid Stripe handoffs and failures. No form answers, payment URLs or session IDs in custom funnel events.
+- Run scripts/test_analytics.py after the build and scripts/qa_membership.py for Chromium coverage. Stripe and the paid ledger, not GA4, establish payment.
+
 ## 2026-05-25 — GA4/GSC + sitewide analytics
 - Verified GA4/GSC connector: GSC `https://freedomlab.nyc/`, GA4 property `538027221`.
 - Verified primary conversion/key event: `join_waitlist_submit` (`properties/538027221/conversionEvents/14945303707`).
