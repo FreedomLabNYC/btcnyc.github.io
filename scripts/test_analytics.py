@@ -9,13 +9,14 @@ class Analytics(unittest.TestCase):
     def test_sitemap_and_membership_have_one_tag_each(self):
         paths = {(n.text or '').removeprefix('https://freedomlab.nyc') for n in ET.parse(SITE / 'sitemap.xml').findall('.//{*}loc')}
         self.assertIn('/apply/', paths)
+        self.assertNotIn('/apply/form/', paths)
         self.assertFalse(any(p.startswith('/join/') for p in paths))
-        for path in sorted(paths | {'/join/', '/join/apply/'}):
+        for path in sorted(paths | {'/join/', '/apply/form/'}):
             with self.subTest(path=path):
                 page = SITE / path.lstrip('/')
                 html = (page / 'index.html' if page.is_dir() else page).read_text()
                 self.assertEqual(html.count('gtag/js?id=G-5L8YH7QGBD'), 1)
-                if path.startswith('/join/'):
+                if path in ('/join/', '/apply/form/'):
                     self.assertIn('noindex', html)
                     self.assertIn('page_location', html)
 

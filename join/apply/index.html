@@ -6,12 +6,9 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="description" content="Apply for Freedom Lab NYC membership.">
   <title>Membership Application | Freedom Lab NYC</title>
-  <link rel="canonical" href="https://freedomlab.nyc/join/apply/">
+  <link rel="canonical" href="https://freedomlab.nyc/apply/form/">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="preload" href="/static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/application.css?v=fade1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Membership Application | Freedom Lab NYC">
   <meta property="og:description" content="Apply for Freedom Lab NYC membership.">
@@ -20,24 +17,12 @@
   <meta name="twitter:title" content="Membership Application | Freedom Lab NYC">
   <meta name="twitter:description" content="Apply for Freedom Lab NYC membership.">
   <meta name="twitter:image" content="https://freedomlab.nyc/static/img/FL%20Signature%20Rectangular2.png">
+  <script>location.replace('/apply/form/' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0;url=/apply/form/"></noscript>
 </head>
-<body class="application" data-v="4" data-caption="1" data-picker="4">
-  <div id="nav-placeholder"></div>
-  <script src="/js/nav.js?v=build-partials-1"></script>
-  <noscript>Please enable JavaScript to apply for membership.</noscript>
-  <h1>Apply for membership</h1>
-<main aria-label="Apply for membership"><aside><figure><div class="photo"><img src="/static/img/game-night.webp" loading="lazy" width="1536" height="1060" alt="Freedom Lab game night around a board game table"></div><figcaption id="caption">Game night at the lab</figcaption></figure><section id="tier"></section></aside><article><form id="membershipApplication" method="post" novalidate>
-      <select id="membership-tier" name="membership_tier" hidden><!-- membership:options --></select>
-      <div id="questions"></div>
-    </form><div id="message" class="apply-status" role="status"></div><section class="apply-success" tabindex="-1" hidden>
-        <h2>Application submitted</h2>
-        <p>We’ll be in touch after review.</p>
-      </section></article></main>
-<dialog aria-labelledby="choose"><div class="line"><h2 id="choose">Choose a membership</h2><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
+<body>
+  <main><a href="/apply/form/">Apply for membership</a></main>
   <div id="footer-placeholder"></div>
   <script src="/js/footer.js?v=build-partials-1"></script>
-  <script type="application/json" id="tier-data"><!-- membership:cards --></script>
-  <script src="/js/membership-config.js"></script>
-  <script src="/js/application.js?v=fade1"></script>
 </body>
 </html>

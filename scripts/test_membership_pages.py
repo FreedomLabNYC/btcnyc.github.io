@@ -24,7 +24,7 @@ class MembershipPages(unittest.TestCase):
         self.assertTrue(path.is_file(), 'public application landing page missing')
         body = path.read_text()
         for slug in ('pixel', 'sparkmaker', 'torchbearer', 'flamekeeper'):
-            self.assertIn(f'/join/apply/?tier={slug}', body)
+            self.assertIn(f'/apply/form/?tier={slug}', body)
         self.assertNotIn('membership-deposit.js', body)
 
     def test_membership_config_is_cache_busted(self):
@@ -32,7 +32,7 @@ class MembershipPages(unittest.TestCase):
         so a stale cached config can never break tier preselection."""
         config = (SITE / 'js/membership-config.js').read_text()
         version = hashlib.sha256(config.encode()).hexdigest()[:10]
-        for rel in ('join/apply/index.html', 'join/index.html'):
+        for rel in ('apply/form/index.html', 'join/index.html'):
             body = (SITE / rel).read_text()
             self.assertIn(f'/js/membership-config.js?v={version}', body, rel)
             self.assertNotIn('/js/membership-config.js"', body, rel)
@@ -135,7 +135,7 @@ class MembershipPages(unittest.TestCase):
                     continue
                 target = urlsplit(urljoin(base, href))
                 if target.hostname == 'freedomlab.nyc':
-                    self.assertNotIn(target.path.rstrip('/'), ('/join', '/join/index.html'), str(path))
+                    self.assertNotEqual(target.path.strip('/').split('/')[0], 'join', str(path))
 
 if __name__ == '__main__':
     unittest.main()

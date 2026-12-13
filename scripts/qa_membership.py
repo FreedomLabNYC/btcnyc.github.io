@@ -72,8 +72,9 @@ def smoke():
             assert requests[0][0] == API + '/applications'
             assert requests[0][1]['membership_tier'] == 'torchbearer' and requests[0][1]['monthly_budget'] == 250
             page.goto(base + '/join/apply/?tier=sparkmaker&source=join#waitlist-form')
+            page.wait_for_url(base + '/apply/form/?tier=sparkmaker&source=join#waitlist-form')
             expect(page.locator('#membership-tier')).to_have_value('sparkmaker')
-            page.goto(base + '/join/apply/')
+            page.goto(base + '/apply/form/')
             page.evaluate('document.fonts.ready')
             page.evaluate('document.querySelector(".photo img").decode()')
             for tier in ('Spark', 'Pixel', 'Torch', 'Fire'):

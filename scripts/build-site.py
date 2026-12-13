@@ -74,7 +74,7 @@ def render_nav(partial: str, route: str) -> str:
 CONFIG_SRC = re.compile(r'(src=["\']/js/membership-config\.js)(["\'])')
 
 
-UNLISTED_FUNNEL = {'/join/', '/join/apply/'}
+UNLISTED_FUNNEL = {'/join/', '/apply/form/'}
 NON_PUBLIC = ('/internal/', '/dashboard/', '/links/', '/sketches/', '/ghostr/', '/peddler/',
               '/poll/', '/trip/', '/join/', '/onion/', '/print-page/', '/thankyou/', '/skill/')
 GA = '''<script async src="https://www.googletagmanager.com/gtag/js?id=G-5L8YH7QGBD"></script>
@@ -99,7 +99,7 @@ def public_page(route: str, html: str) -> bool:
 def compile_html(text: str, rel: str, nav: str, footer: str, config_version: str = "") -> tuple[str, int, int]:
     if rel in ("apply/index.html", "join/index.html"):
         text = text.replace("<!-- membership:landing -->", render_landing(rel == "join/index.html"))
-    if rel == "join/apply/index.html":
+    if rel == "apply/form/index.html":
         text = text.replace("<!-- membership:options -->", tier_options())
         if '<!-- membership:cards -->' in text:
             text = text.replace('<!-- membership:cards -->', application_cards())

@@ -97,7 +97,7 @@ def render_landing(deposit):
             action = (f'<button type="button" class="tier-cta" data-deposit-tier="{slug}" '
                       f'data-name="{name}" aria-controls="deposit-review" aria-expanded="false" aria-label="Join {name}">Join</button>')
         else:
-            action = (f'<a class="tier-cta" href="/join/apply/?tier={slug}&amp;source=apply" '
+            action = (f'<a class="tier-cta" href="/apply/form/?tier={slug}&amp;source=apply" '
                       f'aria-label="Apply for {name}">Apply</a>')
         shared = shared_benefits()
         benefits = ''.join(

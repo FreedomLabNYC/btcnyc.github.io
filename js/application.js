@@ -267,7 +267,7 @@
       monthly_budget: price,
       freedom_tech_tools: data.freedom_tech_interests,
       consent_version: 'join-2026-08',
-      source: 'freedomlab.nyc/join',
+      source: 'freedomlab.nyc/apply/form/',
       updates_opt_in: false,
     };
     const body = JSON.stringify(payload);
