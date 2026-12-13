@@ -492,33 +492,54 @@ Source: `events/2026-05-19-bitcoin-video-and-board-game-night/index.html` · gen
 Source: `apply/index.html` · editorial page
 
 - **H1:** A home for freedom tech.
-- **P:** Work, meet, teach, and build alongside the Freedom Lab community in Flatiron.
-- **P:** Flatiron workspace
+- **P:** Work, meet, teach, and build alongside the Freedom Lab community in NYC.
+- **P:** Proposed location · Flatiron
+- **P:** Keep your founding rate for as long as you stay a member.
 - **P:** Spark
 - **LI:** Two coworking days each week
-- **LI:** Early access to all events
 - **LI:** 50% off paid events
+- **LI:** Early access to all events
 - **LI:** Member-only events and workshops
+- **LI:** Member group chat
 - **LI:** Guest privileges
 - **CTA:** Apply
 - **P:** Torch
 - **LI:** 24/7 access
-- **LI:** Early access to all events
 - **LI:** 50% off paid events
+- **LI:** Early access to all events
 - **LI:** Member-only events and workshops
+- **LI:** Member group chat
 - **LI:** Guest privileges
 - **CTA:** Apply
 - **P:** Fire
 - **LI:** 24/7 access
-- **LI:** Early access to all events
 - **LI:** Free access to all events
-- **LI:** Member-only events and workshops
 - **LI:** Mail handling
+- **LI:** Early access to all events
+- **LI:** Member-only events and workshops
+- **LI:** Member group chat
 - **LI:** Guest privileges
 - **CTA:** Apply
-- **P:** Apply to be a founding member. Founding prices will be grandfathered in.
+- **P:** Pixel
+- **LI:** Monthly day pass (stackable for up to 3 days)
+- **LI:** Early access to all events
+- **LI:** Member-only events and workshops
+- **LI:** Member group chat
+- **CTA:** Apply
+- **H2:** Questions & answers
+- **BUTTON:** Concept rendering⤢
+- **P:** We’re a community of freedom tech enthusiasts in New York City. For the past two years, we’ve hosted meetups and workshops around the city. Now we’re building a 24/7 coworking space and hackerspace of our own.
+- **P:** Freedom tech is any hardware or software that puts the power back in the hands of the individual. Open source, self-hosted, privacy-protecting and sovereignty preserving technology all applies.
+- **P:** Our first choice is Select Office Suites in Manhattan’s Flatiron District ↗. They have offices across several floors, so we plan to small and expand in the same building.
+- **P:** Over the coming weeks, we’ll ask members and potential partner organizations what they need. Deposits will help us decide how much space to rent., and we're aiming for a launch date of early February.
+- **P:** We’re aiming to start with a six to eight person office with hot desks and shared equipment, to expand from there. We want it to work just as well for a day of focused work as it does for building and testing hardware. Your ideas and feedback are welcome!
+- **P:** We’re aiming for at least one meetup a week, every Tuesday, with special members-only events throughout the year.
+- **P:** To thank the people helping us open the space, we’re offering a lower monthly rate. You’ll keep your founding rate for as long as you stay a member, even if prices go up for new members.
+- **P:** Your deposit covers your the first range of months you sign up for (1 / 6 / 12 months). You won’t pay again when your membership starts. Monthly card billing begins one calendar month after activation. Deposits are fully refundable before the point of activation.
+- **P:** Torch and Fire include 24/7 access. Spark includes two coworking days a week. Pixel includes a monthly day pass, and you can save up to three passes.
+- **BUTTON:** ×
 - **H2:** Amenities
-- **P:** We are hosted in an office building that provides the following amenities:
+- **P:** The building we’re considering offers these amenities:
 - **H3:** 24/7 Access
 - **P:** Building access, heating, and air conditioning are available around the clock.
 - **H3:** Building staff

@@ -99,10 +99,12 @@ def render_landing(deposit):
         if tier['slug'] == 'pixel':
             pixel = row.substitute(fields)
         else:
-            cards.append(card.substitute(fields))
+            standard = {'sparkmaker': 150, 'torchbearer': 350, 'flamekeeper': 500}[slug]
+            cards.append(card.substitute(fields, standard=standard, discount=standard - monthly))
     return Template((DIRECTORY / 'landing.tmpl').read_text()).substitute(
         cards='\n        '.join(cards),
         pixel=pixel,
+        questions=(DIRECTORY / 'questions.tmpl').read_text().strip(),
         banner=Template((DIRECTORY / 'founding-banner.tmpl').read_text()).substitute(sprite=sprite('unlock')),
         terms=('<noscript><p>Enable JavaScript to select a tier and review the deposit terms.</p></noscript>' if deposit else ''),
         note=((DIRECTORY / 'deposit-terms.tmpl').read_text().strip() if deposit else ''))
