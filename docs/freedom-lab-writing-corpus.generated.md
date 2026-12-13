@@ -534,7 +534,7 @@ Source: `apply/index.html` · editorial page
 - **P:** Over the coming weeks, we’ll ask members and potential partner organizations what they need. Deposits will help us decide how much space to rent., and we're aiming for a launch date of early February.
 - **P:** We’re aiming to start with a six to eight person office with hot desks and shared equipment, to expand from there. We want it to work just as well for a day of focused work as it does for building and testing hardware. Your ideas and feedback are welcome!
 - **P:** We’re aiming for at least one meetup a week, every Tuesday, with special members-only events throughout the year.
-- **P:** To thank the people helping us open the space, we’re offering a lower monthly rate. You’ll keep your founding rate for as long as you stay a member, even if prices go up for new members.
+- **P:** To thank members supporting our launch, those that sign up during this pre-launch time period will be grandfathered in to discounted founder pricing so long as their membership remains active.
 - **P:** Your deposit covers your the first range of months you sign up for (1 / 6 / 12 months). You won’t pay again when your membership starts. Monthly card billing begins one calendar month after activation. Deposits are fully refundable before the point of activation.
 - **P:** Torch and Fire include 24/7 access. Spark includes two coworking days a week. Pixel includes a monthly day pass, and you can save up to three passes.
 - **BUTTON:** ×
