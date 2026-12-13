@@ -1,7 +1,18 @@
 {
-  "updated": "2026-11-17T03:00:37.444Z",
-  "count": 32,
+  "updated": "2026-12-13T03:00:25.086Z",
+  "count": 33,
   "events": [
+    {
+      "name": "Coffee & Conversation - Starting a Freedom Tech Hackerspace",
+      "date": "2026-12-12T18:00:00.000Z",
+      "end": "2026-12-12T20:00:00.000Z",
+      "cover": "https://images.lumacdn.com/uploads/j1/4ab94a8b-de89-4fd6-b52b-ad58be3b37c4.jpg",
+      "url": "https://lu.ma/06u4m2yx",
+      "venue": "Chelsea",
+      "location": "New York, NY",
+      "price": "Free",
+      "cover_local": "/static/img/event-archive/event-2eb9b53d3d22fb35"
+    },
     {
       "name": "Proof of Print Preview Night: 3D Printing and Bitcoin Mining",
       "date": "2026-11-16T23:30:00.000Z",
