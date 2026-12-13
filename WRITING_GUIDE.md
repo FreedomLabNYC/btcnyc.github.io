@@ -90,7 +90,9 @@ Short fragments can work when they are functional, such as pricing details or op
 
 ## Calls to action
 
-Calls to action are direct verbs with little decoration:
+Use the shortest clear button label, preferably one verb. If the card already names the tier and price, use `Join`. Give repeated buttons distinct accessible names, such as `Join Spark`. Show the amount and terms before asking for payment.
+
+Use more words only when they clarify the action or destination:
 
 - `Apply for Early Access`
 - `Explore Classes & Events`
@@ -235,6 +237,10 @@ Use this workflow when Harrison adds meaningful new copy or corrects the voice:
 When new evidence conflicts with this guide, Harrison’s latest explicit direction wins. Update the guide rather than keeping both rules.
 
 ## Change log
+
+### 2026-12-13
+
+- Prefer one clear verb on buttons. Keep supporting details in the surrounding content.
 
 ### 2026-08-22
 

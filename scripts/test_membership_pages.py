@@ -41,6 +41,8 @@ class MembershipPages(unittest.TestCase):
         body = (SITE / 'join/index.html').read_text()
         self.assertIn('noindex', body)
         self.assertEqual(body.count('data-deposit-tier='), 4)
+        labels = re.findall(r'<button[^>]*data-deposit-tier="[^"]+"[^>]*aria-label="Join ([^"]+)"[^>]*>Join</button>', body)
+        self.assertCountEqual(labels, ['Pixel', 'Spark', 'Torch', 'Fire'])
         self.assertNotIn('freedomlab.nyc/join/</loc>', (SITE/'sitemap.xml').read_text())
 
     def test_benefit_order_and_colors(self):
