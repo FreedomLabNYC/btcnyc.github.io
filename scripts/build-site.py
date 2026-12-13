@@ -2,7 +2,7 @@
 """Build the Freedom Lab static site with shared HTML partials."""
 from __future__ import annotations
 
-from membership_pages import client_config, render_landing, tier_options
+from membership_pages import application_cards, client_config, render_landing, tier_options
 
 import argparse
 import hashlib
@@ -101,6 +101,8 @@ def compile_html(text: str, rel: str, nav: str, footer: str, config_version: str
         text = text.replace("<!-- membership:landing -->", render_landing(rel == "join/index.html"))
     if rel == "join/apply/index.html":
         text = text.replace("<!-- membership:options -->", tier_options())
+        if '<!-- membership:cards -->' in text:
+            text = text.replace('<!-- membership:cards -->', application_cards())
     if config_version:
         # Cache-bust the generated membership config so browsers never run a
         # stale copy after a price/tier change.

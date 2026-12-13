@@ -53,15 +53,19 @@ def smoke():
             expect(page.locator('.tier-cta')).to_have_count(4)
             assert page.evaluate("typeof gtag === 'function'")
             page.get_by_role('link', name='Apply for Torch').click()
-            expect(page.locator('h1')).to_have_text('Membership Application')
+            expect(page.locator('h1')).to_have_text('Apply for membership')
             expect(page.locator('#membership-tier')).to_have_value('torchbearer')
-            page.get_by_role('button', name='Submit application').click()
+            page.click('#next')
             expect(page.locator('.apply-status')).to_contain_text('required fields')
             assert not page.evaluate("dataLayer.some(e => e[1] === 'join_waitlist_submit')")
-            for key, value in dict(first_name='QA', last_name='Fixture', email='qa@example.invalid', freedom_tech_interests='Self-hosting').items():
+            for key, value in dict(first_name='QA', last_name='Fixture', email='qa@example.invalid').items():
                 page.locator(f'[name="{key}"]').fill(value)
-            for i in range(3): page.locator('[data-interest-rank]').nth(i).select_option(str(i+1))
-            page.get_by_role('button', name='Submit application').click()
+            page.click('#next')
+            page.fill('#tech', 'Self-hosting')
+            for i in [2,0,6]: page.locator(f'[data-id="{i}"]').tap()
+            page.fill('#other','Meetups')
+            page.click('#next')
+            page.click('#submit')
             expect(page.locator('.apply-success')).to_be_visible()
             assert page.evaluate("dataLayer.filter(e => e[1] === 'join_waitlist_submit').length") == 1
             assert 'qa@example.invalid' not in page.evaluate('JSON.stringify(dataLayer)')
@@ -70,7 +74,27 @@ def smoke():
             page.goto(base + '/join/apply/?tier=sparkmaker&source=join#waitlist-form')
             expect(page.locator('#membership-tier')).to_have_value('sparkmaker')
             page.goto(base + '/join/apply/')
-            page.locator('#membership-tier').select_option('flamekeeper')
+            page.evaluate('document.fonts.ready')
+            page.evaluate('document.querySelector(".photo img").decode()')
+            for tier in ('Spark', 'Pixel', 'Torch', 'Fire'):
+                page.click('#swap')
+                page.locator('.pick').filter(has_text=tier).click()
+                for width in (821, 1024, 1320):
+                    page.set_viewport_size({'width':width, 'height':820})
+                    assert page.evaluate("""() => {
+                        const rect = q => document.querySelector(q).getBoundingClientRect();
+                        const form = rect('article');
+                        return Math.abs(rect('.photo img').top-form.top) <= 1 &&
+                               Math.abs(rect('#tier').bottom-form.bottom) <= 1;
+                    }"""), (tier, width)
+            for width, height in ((320,568), (390,844), (568,320), (1320,820)):
+                page.set_viewport_size({'width':width, 'height':height})
+                page.click('#swap')
+                page.locator('.more').first.tap()
+                expect(page.locator('dialog .perks:visible')).to_have_count(4)
+                expect(page.locator('dialog li.shared')).to_have_count(0)
+                assert page.locator('dialog').evaluate('e=>e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1')
+                page.click('#close')
             expect(page.locator('#membership-tier')).to_have_value('flamekeeper')
             page.goto(base + '/join/#waitlist-form'); page.wait_for_url('**/apply/#membership-options')
             page.goto(base + '/join/')

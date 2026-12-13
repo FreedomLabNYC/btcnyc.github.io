@@ -77,6 +77,15 @@ def client_config():
     return 'window.membershipConfig = ' + json.dumps(config) + ';\n'
 
 
+STANDARD = {'sparkmaker': 150, 'torchbearer': 350, 'flamekeeper': 500}
+
+
+def application_cards():
+    cards = [dict(t, perks=tier_benefits(t['slug']), icon=sprite(t['slug'])) for t in TIERS]
+    discounts = {t['slug']: STANDARD[t['slug']] - t['monthly'] for t in TIERS if t['slug'] in STANDARD}
+    return json.dumps(dict(tiers=cards, shared=sorted(shared_benefits()), discounts=discounts)).replace('<', r'\u003c')
+
+
 def render_landing(deposit):
     card = Template((DIRECTORY / 'card.tmpl').read_text())
     row = Template((DIRECTORY / 'pixel-row.tmpl').read_text())
@@ -99,7 +108,7 @@ def render_landing(deposit):
         if tier['slug'] == 'pixel':
             pixel = row.substitute(fields)
         else:
-            standard = {'sparkmaker': 150, 'torchbearer': 350, 'flamekeeper': 500}[slug]
+            standard = STANDARD[slug]
             cards.append(card.substitute(fields, standard=standard, discount=standard - monthly))
     return Template((DIRECTORY / 'landing.tmpl').read_text()).substitute(
         cards='\n        '.join(cards),
