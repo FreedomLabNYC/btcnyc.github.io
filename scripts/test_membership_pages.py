@@ -71,6 +71,7 @@ class MembershipPages(unittest.TestCase):
                      'Member group chat',
                      'Guest privileges'],
             'Pixel': ['Monthly day pass (stackable for up to 3 days)',
+                      'Early access to all events',
                       'Member-only events and workshops',
                       'Member group chat'],
         }
