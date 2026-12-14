@@ -128,7 +128,17 @@ class MembershipPages(unittest.TestCase):
     def test_deposit_not_linked_from_site(self):
         for path in SITE.rglob('*.html'):
             parser = Anchors()
-            parser.feed(path.read_text(errors='replace'))
+            html = path.read_text(errors='replace')
+            # Only the logo on these unlisted invitation views may link to Join.
+            if path.relative_to(SITE).as_posix() in {
+                'sketches/founding-letter/index.html',
+                'sketches/founding-letter/original/index.html',
+            }:
+                self.assertIn('noindex,nofollow,noarchive', html)
+                logo = '<a id=home target=_blank rel="noopener noreferrer" href="https://freedomlab.nyc/join/"><img class=logo'
+                self.assertEqual(html.count(logo), 1)
+                html = html.replace(logo, '<img class=logo', 1)
+            parser.feed(html)
             base = 'https://freedomlab.nyc/' + path.relative_to(SITE).as_posix()
             for href in parser.hrefs:
                 if not href or href.startswith('#'):

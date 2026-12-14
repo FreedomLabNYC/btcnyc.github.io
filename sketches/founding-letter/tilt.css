@@ -1,0 +1,11 @@
+.card-area{margin:28px auto;position:relative;transform-style:preserve-3d;user-select:none}
+body.v5x .card-area .card{margin:0;pointer-events:none;border:none;border-radius:16px;box-shadow:0 10px 15px -3px rgb(0 0 0 / 10%),0 4px 6px -4px rgb(0 0 0 / 10%)}
+body.v5x[data-style='1'] .card-area .card{color:#ffdf83}
+body.v5x .card-area .card{overflow:visible;isolation:auto;transform-style:preserve-3d}
+.card-area .card:before,.card-area .card:after{border-radius:inherit}
+body.v5x .card img.flame[src='/sketches/founding-letter/top.webp']{height:24cqw;max-width:none}
+
+
+
+@media(max-width:639px){body.v5x .card-area .card{border-radius:12px}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.card-area{width:min(100%,calc(90vw - 44px))}}

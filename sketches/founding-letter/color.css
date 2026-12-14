@@ -1,0 +1,11 @@
+body.v5x{--width:458px;--ink:#eff0ee;--accent:#d8ffc7;--edge:#438166;--rings:#bcffd4;--stripe:linear-gradient(115deg,#09271d,#194930);--contrast:#020e16;--glint:.2}
+body.v5x .card{--curve:repeating-radial-gradient(ellipse at 109% -15%,transparent 0 7px,#fff 8px 9px,transparent 10px 12px);border:1px solid var(--edge);color:var(--ink);background:var(--stripe);text-shadow:none;padding:6.5% 7%;box-shadow:0 12px 26px #0004,inset 0 1px #ffffff12}
+body.v5x .card:before{opacity:var(--glint);background:var(--rings);mask-image:var(--curve),linear-gradient(#000 35%,#0003 100%),radial-gradient(circle at 14% 20%,transparent 0 9%,black 31%);mask-composite:intersect}
+body.v5x .card:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 30% 48% at 13% 23%,var(--contrast),transparent);z-index:-1}
+body.v5x .card img.flame{filter:none;width:21cqw;height:21cqw;max-height:88px;max-width:88px;margin:-2.2cqw 0 0 -4.8cqw;object-fit:contain}
+.card #tier,.card span:last-child{color:var(--accent)}.card #name{font:500 5.25cqw Space;letter-spacing:.02em}#terms label,#terms label:has(:checked),.primary{text-shadow:none}body.v5x #terms label{background:#08192e}body.v5x #terms label:has(:checked){background:#0b2a20}body.v5x .why{font:500 18px/1.45 Space;text-wrap:balance}body.v5x .when{line-height:1.6;color:#e4ebef}.v5x #timing,.v5x small{color:#dae6ef}.v5x #timing{line-height:1.5}body.v5x #terms small{color:inherit}
+body[data-style='1']{--glint:.13;--contrast:transparent;--rings:#dbc78a;--accent:#f1d99f}
+body[data-style='2']{--stripe:linear-gradient(123deg,#0a0b0a,#191a19);--accent:#8dff56;--edge:#394239;--rings:#52e532;--glint:.24}
+body[data-style='3']{--stripe:linear-gradient(138deg,#061020,#0a3860);--accent:#d6f6ff;--rings:#53c8e8;--edge:#2c6384;--glint:.28}
+body[data-style='4']{--stripe:linear-gradient(130deg,#111820,#26313a 54%,#0d1217);--edge:#657781;--rings:#f4f7f8;--accent:#f4f7f8;--glint:.18}
+body[data-style='5']{--stripe:linear-gradient(115deg,#04171d,#075643);--accent:#adf6df;--rings:#7cfccc;--glint:.26;--edge:#29736c}
