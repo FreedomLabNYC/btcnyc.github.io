@@ -17,7 +17,7 @@ The site serves as the central hub for Freedom Lab NYC:
 
 * Info about our mission and community
 * Classes & Events calendar
-* Links to educational resources at [freedomlab.nyc/classes](https://freedomlab.nyc/classes/)
+* Links to educational resources at [https://freedomlab.nyc/classes-events/](https://freedomlab.nyc/classes-events/)
 * Contact information and social links
 
 ---
@@ -65,22 +65,113 @@ The GitHub Actions workflow builds and audits `_site/`, then publishes only that
 
 ## 🧠 Repo Structure
 
+Pages use directory-based routing (`contact/index.html` → `/contact/`). Shared nav and footer live in `partials/` and are compiled into `_site/` by `scripts/build-site.py`.
+
 ```plaintext
-btcnyc.github.io/
-├── index.html                   # Homepage
-├── classes-events.html          # Classes & events page
-├── contact.html                 # Contact page
-├── join.html                    # Join/membership page
-├── css/                         # CSS stylesheets
-│   ├── styles.css               # Global styles
-│   ├── home.css                 # Homepage styles
-│   ├── classes.css              # Classes page styles
-│   ├── contact.css              # Contact page styles
-│   └── join.css                 # Join page styles
-├── static/                      # Static assets
-│   ├── CNAME                    # Custom domain config
-│   └── img/                     # Images, logos, icons
-└── README.md
+freedomlabnyc-website/
+├── index.html                         # Homepage
+├── 404.html                           # Custom 404 page
+├── classes-events/                    # Classes & events calendar
+│   ├── index.html
+│   └── events.json
+├── events/                            # Durable event archive pages
+│   └── <date-title>/index.html
+├── all-events/                        # Full events listing
+├── resources/                         # Resource index and how-to guides
+│   └── <guide>/index.html
+├── contact/                           # Contact page
+├── donate/                            # Donations page
+├── apply/                             # Membership application
+│   ├── index.html
+│   └── form/
+├── join/                              # Membership deposit funnel
+│   ├── apply/
+│   ├── confirmation/
+│   ├── digital/
+│   └── waitlist/
+├── book-space/                        # Event space booking
+├── consulting/                        # Consulting page
+├── freedom-tech/                      # What is Freedom Tech
+├── freedom-tech-nyc/                  # Freedom Tech in NYC
+├── agent-guide/                       # Agent response guide
+├── sponsor/                           # Sponsorship package
+├── onion/                             # Onion site info
+├── thankyou/                          # Thank-you page
+├── voicehardware/                     # Interactive hardware assemblies
+├── css/                               # Stylesheets
+│   ├── styles.css                     # Global styles
+│   ├── fonts.css                      # Font faces
+│   ├── home.css                       # Homepage styles
+│   ├── classes.css                    # Classes & events styles
+│   ├── contact.css                    # Contact page styles
+│   ├── donate.css                     # Donate page styles
+│   ├── join.css                       # Membership styles
+│   └── …                              # Additional page and experiment styles
+├── js/                                # Shared JavaScript
+│   ├── social-config.js               # Site-wide social links
+│   ├── nav.js                         # Navigation behavior
+│   ├── footer.js                      # Footer behavior
+│   ├── analytics-events.js            # Analytics helpers
+│   └── …                              # Membership and application scripts
+├── static/                            # Static assets
+│   ├── fonts/                         # Self-hosted webfonts
+│   ├── img/                           # Images, logos, icons
+│   └── CNAME                          # Custom domain config
+├── partials/                          # Shared HTML fragments
+│   ├── nav.html
+│   └── footer.html
+├── templates/                         # Page and membership templates
+│   ├── standard-page.html
+│   └── membership/
+├── scripts/                           # Build, audit, and generation scripts
+│   ├── build-site.py                  # Compiles source into _site/
+│   ├── apply-seo.py
+│   ├── generate-event-pages.py
+│   └── …                              # Audits, QA, and membership helpers
+├── .github/                           # GitHub Actions and issue templates
+│   └── workflows/pages.yml
+├── .well-known/                       # LNURL endpoints
+├── docs/                              # Generated writing corpus
+├── CNAME                              # Custom domain for GitHub Pages
+├── .nojekyll                          # Disable Jekyll on GitHub Pages
+├── .gitignore
+├── robots.txt
+├── sitemap.xml
+├── llms.txt
+├── mirrors.txt
+├── pgp.txt
+├── package.json                       # npm scripts for build, serve, and audit
+├── apps-script.js                     # Google Apps Script helper
+├── favicon.ico                        # Site icons
+├── favicon-16x16.png
+├── favicon-32x32.png
+├── apple-touch-icon.png
+├── google962eebcd38de853f.html        # Search Console verification
+├── print-page.html                    # Printable document source
+├── tag-tree-options.html              # Tag tree layout options
+├── README.md
+├── CLAUDE.md
+├── WRITING_GUIDE.md
+├── PERFORMANCE.md
+├── LIFTKIT-ANALYSIS.md
+├── coverdesign/                       # Sponsorship package layouts
+├── sponsors-html/                     # Sponsorship HTML package
+├── pdf1/ … pdf4/                      # Sponsorship PDF variants
+├── join1/ join2/ join3/               # Membership layout experiments
+├── join3-amenities-*/                 # Amenity layout experiments
+├── join-hackerspace/                  # Redirect to /apply/
+├── resources2/                        # Resource lab preview
+├── sketches/                          # Layout sketches
+├── ghostr/                            # Ghostr app
+├── peddler/                           # Peddler marketplace page
+├── poll/                              # Poll page
+├── links/                             # Links page
+├── dashboard/                         # Redirect to Ghostr dashboard
+├── internal/                          # Internal tools
+├── print-page/                        # Print document page
+├── proof/                             # Redirect to Luma
+├── skill/                             # Redirect to Skill Creator
+└── .hermes/                           # SEO change log
 ```
 
 ---
@@ -133,7 +224,7 @@ We welcome contributions from developers who want to improve or extend the Freed
 
 ## 💡 Related Repos
 
-* [btcnyc/classes](https://github.com/btcnyc/classes) — curriculum, guides, and workshop resources
+* [FreedomLabs/classes](https://github.com/FreedomLabNYC/classes) — curriculum, guides, and workshop resources
 
 ---
 
