@@ -49,9 +49,11 @@ Run `npm run build` to compile tracked site files into `_site/`. The build injec
 
 The main pages are:
 * `index.html` - Homepage
-* `classes-events.html` - Classes & Events
-* `contact.html` - Contact information
-* `join.html` - Membership/join page
+* `classes-events/index.html` - Classes & Events
+* `resources/index.html` - Resources
+* `contact/index.html` - Contact
+* `donate/index.html` - Donate
+* `apply/index.html` - Apply
 
 ---
 
