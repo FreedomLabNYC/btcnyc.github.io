@@ -1205,6 +1205,20 @@ a:hover {
     height: 24px;
 }
 
+.footer-legal {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+
+.footer-legal a {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer-legal a:hover {
+    color: var(--secondary);
+}
+
 .footer-social-icon {
     width: 24px;
     height: 24px;

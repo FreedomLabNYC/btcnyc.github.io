@@ -31,6 +31,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://freedomlab.nyc/privacy/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://freedomlab.nyc/donate/</loc>
     <lastmod>2026-05-25</lastmod>
     <priority>0.7</priority>
