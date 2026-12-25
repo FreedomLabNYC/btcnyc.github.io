@@ -13,7 +13,7 @@
     <link rel="preload" href="../static/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/fonts.css">
-    <link rel="stylesheet" href="../css/classes.css?v=event-covers-local-v1">
+    <link rel="stylesheet" href="../css/classes.css?v=four-cards-1">
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
@@ -844,6 +844,25 @@
                     img.src = fallback;
                 }, true);
 
+                const cardTitles = new Map([
+                    ['Coffee & Conversation - Starting a Freedom Tech Hackerspace', 'Starting a Freedom Tech Hackerspace'],
+                    ['Proof of Print Preview Night: 3D Printing and Bitcoin Mining', 'Proof of Print Preview Night'],
+                    ['The Free Software Foundation: What Freedom in Software Means to You', 'FSF: What Freedom in Software Means to You'],
+                    ["Beginner's Class: How to Build a Bitcoin Hardware Wallet", 'How to Build a Bitcoin Hardware Wallet'],
+                    ['Hands-On Class: How to Run a Bitcoin Node for Beginners', 'How to Run a Bitcoin Node for Beginners'],
+                    ["Beginner's Workshop: How to Buy Bitcoin P2P (Peer-to-Peer)", 'How to Buy Bitcoin Peer to Peer'],
+                    ['Beginner’s Workshop: How Bitcoin Works as A Decentralized Ledger', 'How Bitcoin Works as A Decentralized Ledger'],
+                    ["Beginner's Workshop: How to Set up a Bitcoin Hardware Wallet", 'How to Set up a Bitcoin Hardware Wallet'],
+                    ['Workshop: How to Run a Bitcoin Lightning Node for Beginners', 'How to Run a Bitcoin Lightning Node for Beginners']
+                ]);
+                function cardTitle(name) {
+                    if (cardTitles.has(name)) return cardTitles.get(name);
+                    if (name.length <= 50) return name;
+                    return name.replace(/^(?:(?:Beginner['’]s|Hands-On) )?(?:Workshop|Class):\s+/i, '')
+                        .replace(/^Coffee & Conversation - /i, '')
+                        .replace(/^The Free Software Foundation: /i, 'FSF: ')
+                        .replace(/P2P \(Peer-to-Peer\)/i, 'Peer to Peer');
+                }
                 container.innerHTML = data.events.map(ev => {
                     const d = new Date(ev.date);
                     const dateStr = months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
@@ -868,7 +887,7 @@
                         <div class="event-card-cover">${coverHtml}</div>
                         <div class="event-card-body">
                             <span class="event-card-date">${escapeHtml(dateStr)}</span>
-                            <h3 class="event-card-title">${escapeHtml(ev.name)}</h3>
+                            <h3 class="event-card-title">${escapeHtml(cardTitle(ev.name))}</h3>
                         </div>
                     `;
                     return ev.url
